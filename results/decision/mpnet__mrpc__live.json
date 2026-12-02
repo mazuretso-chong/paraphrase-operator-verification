@@ -1,0 +1,22 @@
+{
+ "tag": "mpnet__mrpc__live",
+ "n": 2474,
+ "d": 764,
+ "n_groups": 2474,
+ "B": 100,
+ "N_REF": 40,
+ "N_SPLIT": 5,
+ "cond": 1.8580465343697476e-05,
+ "shrink": 0.8424540796609562,
+ "angle": 11.376026206449422,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 4.085620730620576e-14,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 17.341612739385834,
+ "boot_angle_sd": 0.2842240740577594,
+ "boot_sign_neg": 0.52,
+ "c2_angle": true,
+ "c2_sign": false
+}

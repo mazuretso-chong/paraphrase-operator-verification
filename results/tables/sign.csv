@@ -1,0 +1,17 @@
+corpus,encoder,constant_coordinates,singular_value_ratio,negative_row_orders,negative_bootstrap,negative_row_orders_live,negative_bootstrap_live
+MRPC,all-MiniLM-L6-v2,3,6.3e-17,0.0,0.45,0.0,0.0
+MRPC,bge-small-en-v1.5,0,3.3e-09,0.0,0.0,,
+MRPC,multilingual-e5-small,0,3.2e-10,0.0,0.0,,
+MRPC,all-mpnet-base-v2,4,7.4e-17,0.5,0.49,0.0,0.52
+PIT-2015,all-MiniLM-L6-v2,3,6.8e-17,0.25,0.54,0.0,0.44
+PIT-2015,bge-small-en-v1.5,0,3.5e-10,0.0,0.475,,
+PIT-2015,multilingual-e5-small,0,9.6e-10,0.0,0.49,,
+PIT-2015,all-mpnet-base-v2,4,7.1e-17,0.5,0.53,0.0,0.54
+PAWS,all-MiniLM-L6-v2,3,6.4e-17,1.0,0.49,0.0,0.0
+PAWS,bge-small-en-v1.5,0,6.6e-09,0.0,0.0,,
+PAWS,multilingual-e5-small,0,6.9e-10,0.0,0.0,,
+PAWS,all-mpnet-base-v2,4,5.0e-18,0.5,0.48,0.0,0.0
+QQP,all-MiniLM-L6-v2,3,5.9e-17,0.5,0.48,0.0,0.0
+QQP,bge-small-en-v1.5,0,3.7e-09,0.0,0.0,,
+QQP,multilingual-e5-small,0,1.3e-10,0.0,0.0,,
+QQP,all-mpnet-base-v2,4,6.5e-17,1.0,0.52,0.0,0.02

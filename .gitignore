@@ -1,0 +1,7 @@
+data/
+embeddings/
+results/parts/
+__pycache__/
+*.pyc
+*.tmp
+*.log

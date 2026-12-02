@@ -1,0 +1,22 @@
+{
+ "tag": "minilm__qqp__live",
+ "n": 4446,
+ "d": 381,
+ "n_groups": 4238,
+ "B": 200,
+ "N_REF": 50,
+ "N_SPLIT": 10,
+ "cond": 0.0005799735938859081,
+ "shrink": 0.8577438100005332,
+ "angle": 6.19138233350158,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 1.2434497875801753e-13,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 8.926374720096202,
+ "boot_angle_sd": 0.1143453309689131,
+ "boot_sign_neg": 0.0,
+ "c2_angle": true,
+ "c2_sign": true
+}

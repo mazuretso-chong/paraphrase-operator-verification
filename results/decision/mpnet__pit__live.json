@@ -1,0 +1,22 @@
+{
+ "tag": "mpnet__pit__live",
+ "n": 3996,
+ "d": 764,
+ "n_groups": 903,
+ "B": 100,
+ "N_REF": 40,
+ "N_SPLIT": 5,
+ "cond": 1.746257590506666e-07,
+ "shrink": 0.6891372664293749,
+ "angle": 52.15343889568073,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 9.237055564881302e-14,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 56.60627112654226,
+ "boot_angle_sd": 0.5884094815350398,
+ "boot_sign_neg": 0.54,
+ "c2_angle": true,
+ "c2_sign": false
+}

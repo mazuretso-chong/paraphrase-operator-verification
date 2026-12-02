@@ -1,0 +1,22 @@
+{
+ "tag": "minilm__pit__live",
+ "n": 3996,
+ "d": 381,
+ "n_groups": 903,
+ "B": 200,
+ "N_REF": 50,
+ "N_SPLIT": 10,
+ "cond": 1.0498028057673422e-06,
+ "shrink": 0.6877582862657295,
+ "angle": 48.64382313422802,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 7.105427357601002e-14,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 53.418963838577525,
+ "boot_angle_sd": 0.623231587497649,
+ "boot_sign_neg": 0.44,
+ "c2_angle": true,
+ "c2_sign": false
+}

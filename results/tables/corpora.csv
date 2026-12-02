@@ -1,0 +1,5 @@
+corpus,training_pairs,training_paraphrases,distinct_sources,test_pairs,test_paraphrases,mean_cosine_minilm
+MRPC,3668,2474,2474,408,279,0.84
+PIT-2015,11530,3996,903,4142,1470,0.7
+PAWS,10000,4347,4227,4000,1738,0.97
+QQP,12000,4446,4238,4000,1514,0.86

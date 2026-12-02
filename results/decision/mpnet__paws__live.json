@@ -1,0 +1,22 @@
+{
+ "tag": "mpnet__paws__live",
+ "n": 4347,
+ "d": 764,
+ "n_groups": 4227,
+ "B": 100,
+ "N_REF": 40,
+ "N_SPLIT": 5,
+ "cond": 3.440661234978558e-05,
+ "shrink": 0.9689319757340359,
+ "angle": 3.1715214380086025,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 7.105427357601002e-14,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 4.605303295075843,
+ "boot_angle_sd": 0.08286893435191311,
+ "boot_sign_neg": 0.0,
+ "c2_angle": true,
+ "c2_sign": true
+}

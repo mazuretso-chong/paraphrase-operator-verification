@@ -1,0 +1,17 @@
+corpus,encoder,n,observed,isotropic_reference,prediction,directional_reference,directional_population,rho_observed,rho_isotropic,rho_directional
+MRPC,all-MiniLM-L6-v2,2474,9.51,9.18,8.79,20.07,12.52,0.02,0.01,0.37
+MRPC,bge-small-en-v1.5,2474,10.39,9.97,9.52,19.11,11.28,0.02,0.02,0.29
+MRPC,multilingual-e5-small,2474,10.77,10.23,9.77,19.23,11.38,0.03,0.02,0.28
+MRPC,all-mpnet-base-v2,2474,11.38,10.61,9.74,28.68,19.95,0.05,0.04,0.51
+PIT-2015,all-MiniLM-L6-v2,3996,48.64,16.31,10.07,45.79,21.19,0.35,0.1,0.42
+PIT-2015,bge-small-en-v1.5,3996,50.85,17.44,10.43,48.28,22.04,0.35,0.13,0.43
+PIT-2015,multilingual-e5-small,3996,56.84,21.26,13.17,51.22,21.83,0.38,0.15,0.4
+PIT-2015,all-mpnet-base-v2,3996,52.15,24.39,11.68,44.96,21.96,0.37,0.2,0.41
+PAWS,all-MiniLM-L6-v2,4347,2.43,2.44,2.39,6.72,5.94,-0.02,0.0,0.62
+PAWS,bge-small-en-v1.5,4347,2.77,2.79,2.71,4.87,3.77,-0.01,0.0,0.4
+PAWS,multilingual-e5-small,4347,2.98,2.94,2.85,5.39,4.2,-0.01,0.0,0.39
+PAWS,all-mpnet-base-v2,4347,3.17,3.14,3.0,17.18,15.47,-0.02,0.0,0.71
+QQP,all-MiniLM-L6-v2,4446,6.19,5.91,5.81,17.6,15.09,-0.0,0.01,0.63
+QQP,bge-small-en-v1.5,4446,6.77,6.26,6.13,14.6,10.24,0.01,0.01,0.39
+QQP,multilingual-e5-small,4446,8.8,7.99,7.81,16.87,11.2,0.01,0.01,0.35
+QQP,all-mpnet-base-v2,4446,7.79,7.12,6.84,22.0,15.67,0.02,0.02,0.53

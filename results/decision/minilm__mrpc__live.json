@@ -1,0 +1,22 @@
+{
+ "tag": "minilm__mrpc__live",
+ "n": 2474,
+ "d": 381,
+ "n_groups": 2474,
+ "B": 200,
+ "N_REF": 50,
+ "N_SPLIT": 10,
+ "cond": 0.00042395537504271455,
+ "shrink": 0.8251130400012762,
+ "angle": 9.506131122453311,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 4.796163466380676e-14,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 13.909290986960064,
+ "boot_angle_sd": 0.228161323390394,
+ "boot_sign_neg": 0.0,
+ "c2_angle": true,
+ "c2_sign": true
+}

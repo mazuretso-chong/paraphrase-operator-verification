@@ -1,0 +1,22 @@
+{
+ "tag": "mpnet__qqp__live",
+ "n": 4446,
+ "d": 764,
+ "n_groups": 4238,
+ "B": 100,
+ "N_REF": 40,
+ "N_SPLIT": 5,
+ "cond": 2.0207244341143572e-05,
+ "shrink": 0.8678107562194098,
+ "angle": 7.787180073721032,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 7.815970093361102e-14,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 11.459853181963645,
+ "boot_angle_sd": 0.15477848941851827,
+ "boot_sign_neg": 0.02,
+ "c2_angle": true,
+ "c2_sign": true
+}

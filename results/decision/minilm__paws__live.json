@@ -1,0 +1,22 @@
+{
+ "tag": "minilm__paws__live",
+ "n": 4347,
+ "d": 381,
+ "n_groups": 4227,
+ "B": 200,
+ "N_REF": 50,
+ "N_SPLIT": 10,
+ "cond": 0.0007353969052269471,
+ "shrink": 0.9718448345991759,
+ "angle": 2.4301062204489785,
+ "sign": 1,
+ "perm_sign_neg": 0.0,
+ "perm_angle_spread": 1.8030021919912542e-13,
+ "c1_angle": true,
+ "c1_sign": true,
+ "boot_angle_mean": 3.500272151126061,
+ "boot_angle_sd": 0.0669571736739568,
+ "boot_sign_neg": 0.0,
+ "c2_angle": true,
+ "c2_sign": true
+}
