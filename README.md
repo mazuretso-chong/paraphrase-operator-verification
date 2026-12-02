@@ -24,6 +24,7 @@ src/
   prepare_data.py           download of the corpora, tables of pairs
   encode.py                 sentence embeddings
   nested_family.py          held-out fit, pairing conditions, angle against the number of pairs, residual scores
+  complementarity.py        residual of the operator added to cosine similarity
   noise_angle.py            first-order prediction of the noise-induced angle
   constant_coordinates.py   numerically constant coordinates of the embeddings
   landscape.py              angle over the number of pairs and the dimension
@@ -73,6 +74,7 @@ Run the scripts from the `src` directory in this order:
 python prepare_data.py
 python encode.py
 python nested_family.py
+python complementarity.py
 python noise_angle.py
 python constant_coordinates.py
 python landscape.py
@@ -107,7 +109,8 @@ its default.
 
 A descriptor that fails a check is labelled undefined, sample-dependent, not distinguished from the
 references, or unconfirmed structure. The numbers of resamples, simulations and divisions are 200, 50 and 10
-for 384-dimensional encoders and 100, 40 and 5 for the 768-dimensional one.
+for 384-dimensional encoders and 100, 40 and 5 for the 768-dimensional one. All confidence intervals on test
+pairs (AUC, gains in held-out R2) resample whole groups of test pairs that share a source sentence.
 
 ## Reference
 

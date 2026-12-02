@@ -11,7 +11,8 @@ Given training pairs (X, Y), held-out pairs (T, TY) and groups of pairs that sha
            sign must differ from the sign that both take in at least 95 % of the simulations.
   Check 4, reproducibility and predictive gain. Split-half statistic rho on halves without common source
            sentences: the smallest value must exceed the largest reference value; the held-out R2 of the
-           orthogonal map with scale must exceed that of the shrinkage map (95 % paired bootstrap).
+           orthogonal map with scale must exceed that of the shrinkage map (95 % paired bootstrap of groups
+           of test pairs).
 Also reported: the gain of the affine map regularised towards cI over the shrinkage map, and the population
 angle of the Procrustes solution of the direction-dependent reference.
 
@@ -70,12 +71,15 @@ def squared_error(prediction, target):
     return ((target - prediction) ** 2).sum(1)
 
 
-def gain_interval(base_error, error, TY, rng):
-    """Paired bootstrap interval of the difference in held-out R2."""
-    m = len(TY)
+def gain_interval(base_error, error, TY, test_groups, stream):
+    """Paired bootstrap interval of the difference in held-out R2; whole groups of test pairs are resampled.
+
+    The interval has its own random stream, so it does not depend on the simulations that precede it."""
+    rng = np.random.default_rng([cm.SEED, stream])
+    members = cm.group_members(test_groups)
     diffs = []
     for _ in range(R2_RESAMPLES):
-        i = rng.integers(0, m, m)
+        i = cm.group_resample(members, rng)
         diffs.append((base_error[i].sum() - error[i].sum()) / ((TY[i] - TY[i].mean(0)) ** 2).sum())
     return [float(v) for v in np.percentile(diffs, [2.5, 97.5])]
 
@@ -92,7 +96,7 @@ def verdict(defined, stable, differs, reproducible):
     return ADMISSIBLE
 
 
-def audit(X, Y, T, TY, groups, rng, tag, full=True):
+def audit(X, Y, T, TY, groups, test_groups, rng, tag, full=True):
     n, d = X.shape
     n_boot, n_ref, n_split = settings(d)
     res = dict(tag=tag, n=n, d=d, n_groups=int(len(np.unique(groups))), B=n_boot, N_REF=n_ref, N_SPLIT=n_split)
@@ -189,7 +193,7 @@ def audit(X, Y, T, TY, groups, rng, tag, full=True):
     total = ((TY - TY.mean(0)) ** 2).sum()
     err_shrink = squared_error(c * Tc, TYc)
     err_orth = squared_error(scale * (Tc @ R.T), TYc)
-    lo, hi = gain_interval(err_shrink, err_orth, TY, rng)
+    lo, hi = gain_interval(err_shrink, err_orth, TY, test_groups, 1)
     res.update(rho_mean=float(np.mean(observed)), rho_min=float(min(observed)),
                rho_ref_iso=float(np.mean(reference["iso"])), rho_ref_aniso=float(np.mean(reference["aniso"])),
                rho_ref_max=float(reference_max),
@@ -206,7 +210,7 @@ def audit(X, Y, T, TY, groups, rng, tag, full=True):
         if best is None or err < best:
             best, alpha6 = err, a
     err_m6 = squared_error(Tc @ cm.ridge(Xc, Yc, alpha6, target=c).T, TYc)
-    lo6, hi6 = gain_interval(err_shrink, err_m6, TY, rng)
+    lo6, hi6 = gain_interval(err_shrink, err_m6, TY, test_groups, 2)
     res.update(r2_shrink=float(1 - err_shrink.sum() / total), r2_m6=float(1 - err_m6.sum() / total), alpha_m6=alpha6,
                dr2_m6=float((err_shrink.sum() - err_m6.sum()) / total), dr2_m6_lo=lo6, dr2_m6_hi=hi6)
 
@@ -222,9 +226,11 @@ def real(model, corpus, live_only=False):
     P, Q = y == 1, ty == 1
     cols = cm.live_columns(X1) if live_only else np.ones(X1.shape[1], bool)
     groups = pd.factorize(cm.pairs(corpus, "train").s1[P])[0]
+    test_groups = pd.factorize(cm.pairs(corpus, "test").s1[Q])[0]
     rng = np.random.default_rng(cm.SEED)
     tag = f"{model}__{corpus}" + ("__live" if live_only else "")
-    return audit(X1[P][:, cols], X2[P][:, cols], T1[Q][:, cols], T2[Q][:, cols], groups, rng, tag, full=not live_only)
+    return audit(X1[P][:, cols], X2[P][:, cols], T1[Q][:, cols], T2[Q][:, cols], groups, test_groups, rng, tag,
+                 full=not live_only)
 
 
 def synthetic(name):
@@ -270,7 +276,8 @@ def synthetic(name):
         Xs = X[repeated]
         Ys = my + (Xs - mx) @ A.T + eps[rng.permutation(len(X))[:len(repeated)]]
         groups = np.repeat(np.arange(850), 5)
-    return audit(Xs, Ys, Ts, TYs, groups, rng, "syn__" + name)
+    test_groups = pd.factorize(cm.pairs("qqp", "test").s1[ty == 1])[0]
+    return audit(Xs, Ys, Ts, TYs, groups, test_groups, rng, "syn__" + name)
 
 
 def cached(tag, compute):

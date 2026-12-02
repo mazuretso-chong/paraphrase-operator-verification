@@ -135,10 +135,13 @@ def analyse(model, corpus):
     clf = LogisticRegression(C=1.0, max_iter=2000).fit(pair_features(X1, X2), y)
     scores["supervised_logreg"] = clf.decision_function(pair_features(T1, T2))
 
+    # paired bootstrap over groups of test pairs that share a source sentence
     aucs = {k: cm.auc(v, ty) for k, v in scores.items()}
     boot = {k: [] for k in scores}
+    members = cm.group_members(pd.factorize(cm.pairs(corpus, "test").s1)[0])
+    boot_rng = np.random.default_rng([cm.SEED, 4])
     for _ in range(500):
-        idx = rng.integers(0, len(ty), len(ty))
+        idx = cm.group_resample(members, boot_rng)
         if ty[idx].min() == ty[idx].max():
             continue
         for k, v in scores.items():

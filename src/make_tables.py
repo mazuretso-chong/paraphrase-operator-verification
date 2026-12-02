@@ -130,6 +130,19 @@ def auc():
     return pd.DataFrame(rows)
 
 
+def complementarity():
+    c = result("complementarity.csv")
+    rows = []
+    for corpus, model in combinations():
+        sub = c[(c.model == model) & (c.corpus == corpus)].set_index("operator")
+        row = {"corpus": CORPUS[corpus], "encoder": ENCODER[model], "cosine": round(sub.loc["affine", "auc_cosine"], 3)}
+        for operator, name in (("affine", "gain_with_residual_M4"), ("affine_id", "gain_with_residual_M5")):
+            s = sub.loc[operator]
+            row[name] = interval(s["diff"], s.diff_lo, s.diff_hi)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def synthetic(dec):
     rows = []
     for key, name in SCENARIOS:
@@ -163,7 +176,8 @@ def main():
         with open(path, encoding="utf-8") as f:
             dec[os.path.basename(path)[:-5]] = json.load(f)
     tables = {"corpora": corpora(), "family": family(), "angle": angle(dec), "sign": sign(dec), "replication": replication(),
-              "auc": auc(), "synthetic": synthetic(dec), "verdicts": verdicts(dec)}
+              "auc": auc(), "complementarity": complementarity(), "synthetic": synthetic(dec),
+              "verdicts": verdicts(dec)}
     for name, table in tables.items():
         table.to_csv(os.path.join(OUT, name + ".csv"), index=False)
         print(name, table.shape)

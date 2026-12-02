@@ -141,6 +141,18 @@ def load(model, corpus):
     return out
 
 
+def group_members(groups):
+    """Row indices of every group (pairs that share a source sentence)."""
+    _, inverse = np.unique(groups, return_inverse=True)
+    order = np.argsort(inverse, kind="stable")
+    return np.split(order, np.cumsum(np.bincount(inverse))[:-1])
+
+
+def group_resample(members, rng):
+    """Bootstrap resample of whole groups; returns row indices."""
+    return np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))])
+
+
 def live_columns(X, tol=1e-6):
     """Coordinates that are not numerically constant."""
     return X.std(0) > tol
