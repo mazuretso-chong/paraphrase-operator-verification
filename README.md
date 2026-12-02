@@ -87,7 +87,8 @@ python make_figures.py
 
 `python nested_family.py --selftest` checks the estimators on synthetic data.
 
-Approximate time on an eight-core processor without a graphics accelerator: encoding 2.5 hours,
+Approximate time on a laptop processor Intel Core i5-10210U (four cores, eight threads) without a graphics
+accelerator: encoding 2.5 hours,
 `nested_family.py` 15 minutes, `replicate_lagxai.py` 15 minutes, `decision_rule.py` one hour, every other
 script under five minutes. `nested_family.py` and `decision_rule.py` store each finished combination of
 encoder and corpus, so an interrupted run continues where it stopped; delete `results/parts` or
